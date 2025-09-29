@@ -7,7 +7,7 @@ import (
 )
 
 func FileOpener(fileType string, posStart, posEnd int) []string {
-	file, err := os.Open(fileType)
+	file, err := os.Open("banners/" +fileType)
 	if err != nil {
 		log.Fatal("Error: Could not open the file")
 	}
