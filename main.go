@@ -1,7 +1,7 @@
 package main
 
 import (
-	"ascii-art-web/back-end"
+	"ascii-art-web/back_end"
 	"os"
 )
 
