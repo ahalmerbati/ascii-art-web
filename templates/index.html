@@ -12,23 +12,25 @@
     <h3>Text → ASCII Art</h3>
     <p>Instructions: Write any valid ASCII character in the text input field, select the font you desire and click on submit to recieve the result.</p>
 
+    <form action="/ascii-art" method="POST">
+
     <input type="text" name="text-input" placeholder="Enter text here...">
 
     <div class="font-selecter">
-    <input type="radio" id="font-standard" name="font-choice" value="standard">
+    <input type="radio" id="font-standard" name="font-choice" value="standard" checked>
     <label for="font-standard">Standard</label>
 
     <input type="radio" id="font-shadow" name="font-choice" value="shadow">
     <label for="font-shadow">Shadow</label>
 
     <input type="radio" id="font-thinkertoy" name="font-choice" value="thinkertoy">
-    <label for="font=thinkertoy">Thinkertoy</label>
+    <label for="font-thinkertoy">Thinkertoy</label>
     </div>
 
     <br>
 
     <button type="submit" class="submit-btn">Submit</button>
-    
+     </form>
     </div>
 </body>
 </html>
