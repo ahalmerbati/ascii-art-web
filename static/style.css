@@ -1,11 +1,14 @@
+
+/* The body which includes everything in the page */
 body {
     background-color: #e9e9f1;
     min-height: 85vh;
     display: flex;
     justify-content: center;
-    align-items: center ;
+    align-items: center;
 }
 
+/* The CSS for the flexbox (named the container) of the page*/
 .container {
     background-color: rgb(175, 226, 255);
     width: 50%;
@@ -13,8 +16,10 @@ body {
     border-radius: 12px;
     box-shadow: 0 10px 30px rgb(27, 156, 231);
     text-align: center;
+    
 }
 
+/* The CSS for the headers of the container which includes all h1s and h3s within the container*/
 h1 {
     font-family: monospace;
     font-size: 50px;
@@ -29,8 +34,69 @@ h3 {
     color: rgb(248, 126, 248)
 }
 
-p {
-    color: rgb(212, 50, 50);
-    margin-bottom: 25px;
-    line-height: 1.5;
+/* The CSS for the instructions part of the container including the header and the content itself*/
+.instructions {
+    background-color: rgb(190, 238, 249);
+    padding: 10px 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0 10% 20px 10%;
+    border-radius: 8px;
+    border: 1px solid rgb(27, 156, 231);
+    text-align: left;
+}
+
+.instructions h4 {
+    font-family: monospace;
+    font-size: 20px;
+    color: rgb(251, 92, 92);
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 2px dashed rgb(11, 114, 173);
+    padding-bottom: 5px;
+}
+
+.instructions ol {
+    font-family: monospace;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.instructions li {
+   margin-bottom: 5px;
+   font-size: 15px;
+   color: rgb(251, 92, 92);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* The CSS for the text input field of the container */
+input[type="text"] {
+    width: 90%;
+    max-width: 450px;
+    padding: 12px 15px;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    font-size: 13px;
+    align-self: center;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* The CSS for the font-selector part of the container */
+.font-selecter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
 }

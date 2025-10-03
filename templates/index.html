@@ -4,13 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text to ASCII Art</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
     <div class="container">
     <h1>ASCII Art Converter</h1>
     <h3>Text → ASCII Art</h3>
-    <p>Instructions: Write any valid ASCII character in the text input field, select the font you desire and click on submit to recieve the result.</p>
+    
+    <div class="instructions">
+        <h4>Instructions:</h4>
+        <ol>
+            <li>Write your text in the input field.</li>
+            <li>Select your desired ASCII art font.</li>
+            <li>Click the Submit button to generate the art!</li>
+        </ol>
+    </div>
 
     <form action="/ascii-art.go" method="POST">
 
@@ -26,8 +34,6 @@
     <input type="radio" id="font-thinkertoy" name="font-choice" value="thinkertoy">
     <label for="font-thinkertoy">Thinkertoy</label>
     </div>
-
-    <br>
 
     <button type="submit" class="submit-btn">Submit</button>
      </form>
