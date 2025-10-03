@@ -31,7 +31,22 @@ h3 {
     font-family:monospace;
     margin-top: 5px;
     font-size: 30px;
-    color: rgb(248, 126, 248)
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes flow-bounce {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+
+.animated-arrow {
+    display: inline-block;
+    margin: 0px 12px;
+    color: rgb(251, 92, 92);
+    animation: flow-bounce 1.5s infinite ease-in-out;
 }
 
 /* The CSS for the instructions part of the container including the header and the content itself*/
@@ -76,6 +91,7 @@ form {
 
 /* The CSS for the text input field of the container */
 input[type="text"] {
+    background-color: rgb(235, 248, 252);
     width: 90%;
     max-width: 450px;
     padding: 12px 15px;
@@ -99,4 +115,55 @@ input[type="text"]:focus {
     flex-wrap: wrap;
     gap: 10px;
     margin: 10px 0;
+}
+
+.font-selecter input[type="radio"] {
+    display: none;
+}
+
+.font-selecter label {
+    background-color: #30a2aa;
+    color: white;
+    padding: 10px 15px;
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.font-selecter label:hover {
+    background-color: #7f8c8d;
+}
+
+.font-selecter input[type="radio"]:checked + label {
+    background-color: #2ecc71;
+    box-shadow: 0 3px 9px rgba(4, 160, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    background-color: #3da7ee;
+    color: white;
+    padding: 12px 25px;
+    font-size: 19px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 200px;
+    align-self: center;
+ 
+}
+
+.submit-btn:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.submit-btn:active {
+    transform: scale(0.90);
+    box-shadow: none;
 }

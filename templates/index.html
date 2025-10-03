@@ -9,7 +9,7 @@
 <body>
     <div class="container">
     <h1>ASCII Art Converter</h1>
-    <h3>Text → ASCII Art</h3>
+    <h3>Text <span class="animated-arrow">&#10230;</span> ASCII Art</h3>
     
     <div class="instructions">
         <h4>Instructions:</h4>
@@ -22,8 +22,7 @@
 
     <form action="/ascii-art.go" method="POST">
 
-    <input type="text" name="text-input" placeholder="Enter text here...">
-
+    
     <div class="font-selecter">
     <input type="radio" id="font-standard" name="font-choice" value="standard" checked>
     <label for="font-standard">Standard</label>
@@ -34,6 +33,8 @@
     <input type="radio" id="font-thinkertoy" name="font-choice" value="thinkertoy">
     <label for="font-thinkertoy">Thinkertoy</label>
     </div>
+
+    <input type="text" name="text-input" placeholder="Enter text here...">
 
     <button type="submit" class="submit-btn">Submit</button>
      </form>
