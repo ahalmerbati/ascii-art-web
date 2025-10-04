@@ -1,4 +1,3 @@
-
 /* The body which includes everything in the page */
 body {
     background-color: #e9e9f1;
@@ -131,10 +130,6 @@ input[type="text"]:focus {
     border-radius: 6px;
     cursor: pointer;
     transition: background-color 0.2s, box-shadow 0.2s;
-}
-
-.font-selecter label:hover {
-    background-color: #7f8c8d;
 }
 
 .font-selecter input[type="radio"]:checked + label {

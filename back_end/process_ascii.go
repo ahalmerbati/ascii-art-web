@@ -2,17 +2,23 @@ package functions
 
 import (
 	"fmt"
-	"log"
 	"strings"
 )
 
-func ProcessAscii(content, fileType string) {
+func ProcessAscii(content, fileType string) (string, error) {
+	var result strings.Builder
+
 	content = strings.ReplaceAll(content, `\r`, "")
-	content = strings.ReplaceAll(content, `\n`, "\n")
 	content = strings.ReplaceAll(content, `\t`, "")
 
 	if len(content) == 0 {
-		return
+		return "", nil
+	}
+
+	for _, r := range content {
+		if r != '\n' && (r < 32 || r > 126) {
+			return "", fmt.Errorf("error: invalid character '%v' entered in the argument", r)
+		}
 	}
 
 	onlyNewlines := true
@@ -26,9 +32,9 @@ func ProcessAscii(content, fileType string) {
 	if onlyNewlines {
 		newlineCount := strings.Count(content, "\n")
 		for i := 0; i < newlineCount; i++ {
-			fmt.Println()
+			result.WriteString("\n")
 		}
-		return
+		return result.String(), nil
 	}
 
 	splitInput := strings.Split(content, "\n")
@@ -37,7 +43,7 @@ func ProcessAscii(content, fileType string) {
 		arr := []rune(line)
 
 		if len(arr) == 0 {
-			fmt.Println()
+			result.WriteString("\n")
 			continue
 		}
 
@@ -45,9 +51,6 @@ func ProcessAscii(content, fileType string) {
 		posEnd := make([]int, 0)
 
 		for i := 0; i < len(arr); i++ {
-			if arr[i] < 32 || arr[i] > 126 {
-				log.Fatal("Error: Invalid characters entered in the argument.")
-			}
 			posStart = append(posStart, ((int(arr[i])-32)*9)+1)
 			posEnd = append(posEnd, posStart[i]+8)
 		}
@@ -59,9 +62,10 @@ func ProcessAscii(content, fileType string) {
 
 		for row := 0; row < 8; row++ {
 			for _, charArt := range allChars {
-				fmt.Print(charArt[row])
+				result.WriteString(charArt[row])
 			}
-			fmt.Println()
+			result.WriteString("\n")
 		}
 	}
+	return result.String(), nil
 }

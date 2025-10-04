@@ -2,14 +2,15 @@ package functions
 
 import (
 	"bufio"
-	"log"
+	"fmt"
 	"os"
 )
 
 func FileOpener(fileType string, posStart, posEnd int) []string {
-	file, err := os.Open("banners/" +fileType)
+	file, err := os.Open("banners/" + fileType)
 	if err != nil {
-		log.Fatal("Error: Could not open the file")
+		fmt.Printf("Error: Could not open the banner file '%s': %v\n", fileType, err)
+		return nil
 	}
 	defer file.Close()
 
@@ -21,11 +22,17 @@ func FileOpener(fileType string, posStart, posEnd int) []string {
 	}
 
 	if err := scanner.Err(); err != nil {
-		log.Fatal("Error: There was a scanner error")
+		fmt.Printf("Error: Scanner error in file '%s': %v\n", fileType, err)
+		return nil
 	}
 
 	if len(lines) != 855 {
-		log.Fatal("Error: The file has been edited. Restore it.")
+		fmt.Printf("Error: The file '%s' has been edited. Restore it.\n", fileType)
+		return nil
+	}
+
+	if posStart < 0 || posEnd > len(lines) || posStart >= posEnd {
+		fmt.Printf("Error: Invalid position range for file '%s'.\n", fileType)
 	}
 
 	return lines[posStart:posEnd]
