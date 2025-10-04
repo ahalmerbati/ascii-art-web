@@ -33,6 +33,7 @@ func FileOpener(fileType string, posStart, posEnd int) []string {
 
 	if posStart < 0 || posEnd > len(lines) || posStart >= posEnd {
 		fmt.Printf("Error: Invalid position range for file '%s'.\n", fileType)
+		return nil
 	}
 
 	return lines[posStart:posEnd]
