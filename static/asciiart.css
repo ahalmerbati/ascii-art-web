@@ -1,0 +1,26 @@
+/* The body which includes everything in the page */
+body {
+    background-color: #e9e9f1;
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The CSS for the flexbox (named the container) of the page*/
+.container {
+    background-color: rgb(175, 226, 255);
+    width: 50%;
+    padding-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(27, 156, 231);
+    text-align: center;
+}
+
+/* The CSS for the headers of the container which includes all h1s and h3s within the container*/
+h1 {
+    font-family: monospace;
+    font-size: 50px;
+    color: blueviolet;
+    margin-bottom: 5px;
+}
