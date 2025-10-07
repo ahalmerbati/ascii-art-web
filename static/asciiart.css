@@ -9,7 +9,7 @@ body {
 
 /* The CSS for the flexbox (named the container) of the page*/
 .container {
-    background-color: rgb(77, 114, 136);
+    background-color: rgb(175, 226, 255);
     width: 50%;
     padding-bottom: 30px;
     border-radius: 12px;
@@ -21,8 +21,8 @@ body {
     font-family: 'Courier New', Courier, monospace;
     font-size: 14px;
     line-height: 1.1;
-    background-color: #587886;
-    color: #e0e0e0;
+    background-color: #f5f5f5; 
+    color: #2c3e50; 
     padding: 20px;
     margin: 20px ;
     border: 1px solid #ccc;

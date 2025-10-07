@@ -3,6 +3,7 @@ package back_end
 import (
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
 
 func ProcessAscii(content, fontType string) (string, error) {
@@ -13,6 +14,11 @@ func ProcessAscii(content, fontType string) (string, error) {
 
 	if len(content) == 0 {
 		return "", nil
+	}
+
+	textWithoutNewLines := strings.ReplaceAll(content, "\n", "")
+	if utf8.RuneCountInString(textWithoutNewLines) > 100 {
+		return "", fmt.Errorf("input exceeds the maximum limit of 100 characters")
 	}
 
 	for _, r := range content {

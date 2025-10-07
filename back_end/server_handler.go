@@ -4,13 +4,15 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 	"text/template"
 )
 
-type ResultData struct {
+type ArtData struct {
 	Text  string
 	Font  string
 	ASCII string
+	Error string
 }
 
 func StartServer() error {
@@ -51,18 +53,30 @@ func asciiArtHandler(w http.ResponseWriter, request *http.Request) {
 	font := request.FormValue("font-choice")
 
 	asciiArt, err := ProcessAscii(text, font)
-	if err != nil {
-		log.Printf("Error processing ASCII art: %v", err)
-		// This is when a generic error occured on the server during the execution of the request. (HTTP status code 500)
-		http.Error(w, fmt.Sprintf("Error generating art: %v", err), http.StatusInternalServerError)
-		return
+
+	templateData := ArtData{
+		Text: text,
+		Font: font,
 	}
 
-	renderTemplate(w, "asciiart.html", ResultData{
-		Text:  text,
-		Font:  font,
-		ASCII: asciiArt,
-	})
+	if err != nil {
+		errorMessage := err.Error()
+
+		if strings.Contains(errorMessage, "maximum limit of 100 characters") {
+			templateData.Error = "Input text exceeds the maximum limit of 100 characters. Shorten your message and try again."
+			templateData.ASCII = "\nError: " + templateData.Error
+		} else if strings.Contains(errorMessage, "invalid character") {
+			templateData.Error = "Input contains invalid characters. Only printable ASCII characters and new lines are allowed."
+			templateData.ASCII = "\nError: " + templateData.Error
+		} else {
+			http.Error(w, "500 Internal Server Error: Could not generate art.", http.StatusInternalServerError)
+			log.Printf("Internal processing error: %v", err)
+			return
+		}
+	} else {
+		templateData.ASCII = asciiArt
+	}
+	renderTemplate(w, "asciiart.html", templateData)
 }
 
 func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
