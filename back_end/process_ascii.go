@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func ProcessAscii(content, fileType string) (string, error) {
+func ProcessAscii(content, fontType string) (string, error) {
 	var result strings.Builder
 
 	content = strings.ReplaceAll(content, `\r`, "")
@@ -57,7 +57,7 @@ func ProcessAscii(content, fileType string) (string, error) {
 
 		allChars := make([][]string, len(arr))
 		for i := 0; i < len(posStart); i++ {
-			allChars[i] = FileOpener(fileType+".txt", posStart[i], posEnd[i])
+			allChars[i] = FileOpener(fontType+".txt", posStart[i], posEnd[i])
 		}
 
 		for row := 0; row < 8; row++ {
