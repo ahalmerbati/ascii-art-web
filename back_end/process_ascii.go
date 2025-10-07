@@ -1,4 +1,4 @@
-package functions
+package back_end
 
 import (
 	"fmt"
@@ -8,8 +8,8 @@ import (
 func ProcessAscii(content, fontType string) (string, error) {
 	var result strings.Builder
 
-	content = strings.ReplaceAll(content, `\r`, "")
-	content = strings.ReplaceAll(content, `\t`, "")
+	content = strings.ReplaceAll(content, "\r", "")
+	content = strings.ReplaceAll(content, "\t", "")
 
 	if len(content) == 0 {
 		return "", nil
