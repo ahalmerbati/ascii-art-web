@@ -3,7 +3,6 @@ package back_end
 import "os"
 
 func Inputhandler(content, fontType string) {
-
 	file, err := os.Create("temp.txt")
 	if err != nil {
 		return
@@ -24,5 +23,4 @@ func Inputhandler(content, fontType string) {
 	if err4 != nil {
 		return
 	}
-
 }
