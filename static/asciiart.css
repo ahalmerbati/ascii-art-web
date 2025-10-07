@@ -17,10 +17,32 @@ body {
     text-align: center;
 }
 
-/* The CSS for the headers of the container which includes all h1s and h3s within the container*/
+/* The CSS for the header of the container*/
 h1 {
     font-family: monospace;
     font-size: 50px;
     color: blueviolet;
     margin-bottom: 5px;
+}
+
+/* The CSS for the navigation button to generate new art of the container*/
+#navigation {
+    margin-top: auto;
+}
+
+#navigation a {
+    display: inline-block;
+    background-color: #3da7ee;
+    padding: 12px 30px;
+    font-size: 19px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+}
+
+#navigation a:hover {
+    background-color: #2980b9;
 }
