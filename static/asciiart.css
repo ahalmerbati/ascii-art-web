@@ -17,6 +17,30 @@ body {
     text-align: center;
 }
 
+.container pre {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    line-height: 1.1;
+    background-color: #f7f7f7;
+    color: #1a1a1a;
+    padding: 20px;
+    margin: 20px ;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre;
+    text-align: left;
+}
+
+.container p {
+    font-family: monospace;
+    font-size: 14px;
+    color: #34495e;
+    margin-top: 10px;
+    margin-bottom: 25px;
+
+}
+
 /* The CSS for the header of the container*/
 h1 {
     font-family: monospace;
