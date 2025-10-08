@@ -5,7 +5,7 @@
 - Ahmed AlMerbati
 - Jaber Bader
 
-# Usage: how to run
+# Usage: How to run?
 
 
-# Implementation details: algorithm
+# Implementation details: Algorithm

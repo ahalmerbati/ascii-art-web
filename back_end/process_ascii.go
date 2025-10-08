@@ -63,7 +63,11 @@ func ProcessAscii(content, fontType string) (string, error) {
 
 		allChars := make([][]string, len(arr))
 		for i := 0; i < len(posStart); i++ {
-			allChars[i] = FileOpener(fontType+".txt", posStart[i], posEnd[i])
+			var err error
+			allChars[i], err = FileOpener(fontType+".txt", posStart[i], posEnd[i])
+			if err != nil {
+				return "", fmt.Errorf("file error: %w", err)
+			}
 		}
 
 		for row := 0; row < 8; row++ {
