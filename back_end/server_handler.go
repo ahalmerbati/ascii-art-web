@@ -12,7 +12,6 @@ type ArtData struct {
 	Text  string
 	Font  string
 	ASCII string
-	Error string
 }
 
 func StartServer() error {
@@ -45,7 +44,7 @@ func asciiArtHandler(w http.ResponseWriter, request *http.Request) {
 	err := request.ParseForm()
 	// If the ParseForm() resulted in an error like a network issue the server cannot process the request. (HTTP status code 400)
 	if err != nil {
-		http.Error(w, "Unable to parse form", http.StatusBadRequest)
+		http.Error(w, "400 Bad Request: Unable to parse form data.", http.StatusBadRequest)
 		return
 	}
 
@@ -54,28 +53,27 @@ func asciiArtHandler(w http.ResponseWriter, request *http.Request) {
 
 	asciiArt, err := ProcessAscii(text, font)
 
-	templateData := ArtData{
-		Text: text,
-		Font: font,
-	}
-
 	if err != nil {
 		errorMessage := err.Error()
 
-		if strings.Contains(errorMessage, "maximum limit of 100 characters") {
-			templateData.Error = "Input text exceeds the maximum limit of 100 characters. Shorten your message and try again."
-			templateData.ASCII = "\nError: " + templateData.Error
-		} else if strings.Contains(errorMessage, "invalid character") {
-			templateData.Error = "Input contains invalid characters. Only printable ASCII characters and new lines are allowed."
-			templateData.ASCII = "\nError: " + templateData.Error
-		} else {
-			http.Error(w, "500 Internal Server Error: Could not generate art.", http.StatusInternalServerError)
-			log.Printf("Internal processing error: %v", err)
+		if strings.Contains(errorMessage, "maximum limit of 100 characters") || strings.Contains(errorMessage, "invalid character") {
+			message := "400 Bad Request: "
+			if strings.Contains(errorMessage, "maximum limit") {
+				message = message + "Input text exceeds the maximum limit of 100 characters. Shorten your message and try again."
+			} else {
+				message = message + "Input contains invalid characters. Only printable ASCII characters and new lines are allowed."
+			}
+			http.Error(w, message, http.StatusBadRequest)
 			return
 		}
-	} else {
-		templateData.ASCII = asciiArt
 	}
+
+	templateData := ArtData{
+		Text:  text,
+		Font:  font,
+		ASCII: asciiArt,
+	}
+
 	renderTemplate(w, "asciiart.html", templateData)
 }
 
@@ -84,7 +82,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
 	if err != nil {
 		log.Printf("Error parsing template %s: %v", tmpl, err)
 		// This is when a generic error occured on the server during the execution of the request. (HTTP status code 500)
-		http.Error(w, "Internal Server Error during rendering of files", http.StatusInternalServerError)
+		http.Error(w, "500 Internal Server Error during rendering of files", http.StatusInternalServerError)
 		return
 	}
 	t.Execute(w, data)
