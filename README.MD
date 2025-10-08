@@ -1,7 +1,11 @@
-Description
+# Description:
 
-Authors
 
-Usage: how to run
+# Authors:
+- Ahmed AlMerbati
+- Jaber Bader
 
-Implementation details: algorithm
+# Usage: how to run
+
+
+# Implementation details: algorithm
