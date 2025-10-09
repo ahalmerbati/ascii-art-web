@@ -11,6 +11,7 @@
 3. Select the font type you want from the three options: standard, thinkertoy or shadow.
 4. Type any text into the textarea field (Keep in mind there is a limit of 100 characters).
 5. Press the "Submit" button to generate your ASCII art.
-6. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 3-5.
+6. Optional: If you want to save your art to a txt file, click on the "Save" button.
+7. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 3-5.
 
 # Implementation details: Algorithm
