@@ -12,9 +12,9 @@ func CheckBannersIntegrity() bool {
 		name string
 		hash string
 	}{
-		{"banners/standard.txt", "56d0071a1d7439793953dae6ab3086e1ba4f2947028bc3d6ac4ec475956dff62"},   // replace with actual hash
-		{"banners/shadow.txt", "eb4b49a4abe7496fe728829d37a453c4148bac6f5ce771b181fd46407fb35077"},       // replace with actual hash
-		{"banners/thinkertoy.txt", "242fdef5fad0fe9302bad1e38f0af4b0f83d086e49a4a99cdf0e765785640666"}, // replace with actual hash
+		{"banners/standard.txt", "56d0071a1d7439793953dae6ab3086e1ba4f2947028bc3d6ac4ec475956dff62"},
+		{"banners/shadow.txt", "eb4b49a4abe7496fe728829d37a453c4148bac6f5ce771b181fd46407fb35077"},
+		{"banners/thinkertoy.txt", "242fdef5fad0fe9302bad1e38f0af4b0f83d086e49a4a99cdf0e765785640666"},
 	}
 
 	for _, f := range files {
