@@ -14,18 +14,20 @@
 
         <p>Original Text: <strong>{{.Text}}</strong> | Font: <strong>{{.Font}}</strong></p>
 
-        <nav id="navigation">
+        <div id="controls">
+            <nav id="navigation">
             <a href="/">Generate Art</a>
-            
-       <nav id="save">
-    <form action="/save" method="POST">
-        <input type="hidden" name="text-input" value="{{.Text}}">
-        <input type="hidden" name="font-choice" value="{{.Font}}">
-        <input type="hidden" name="ascii-art" value="{{.ASCII}}">
-        <button type="submit" class="save-btn">Save</button>
-    </form>
-</nav>
+            </nav>
 
+            <div id="save-container">
+                <form action="/save" method="POST">
+                    <input type="hidden" name="text-input" value="{{.Text}}">
+                    <input type="hidden" name="font-choice" value="{{.Font}}">
+                    <input type="hidden" name="ascii-art" value="{{.ASCII}}">
+                    <button type="submit" class="save-btn">Save</button>
+                </form>
+            </div>
+        </div>
     </div>
 </body>
 </html>
