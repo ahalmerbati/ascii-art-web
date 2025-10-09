@@ -89,7 +89,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
 	if err != nil {
 		log.Printf("Error parsing template %s: %v", tmpl, err)
 		// This is when a generic error occured on the server during the execution of the request. (HTTP status code 500)
-		http.Error(w, "500 Internal Server Error during rendering of files", http.StatusInternalServerError)
+		http.Error(w, "500 Internal Server Error: Could not load template file.", http.StatusInternalServerError)
 		return
 	}
 	t.Execute(w, data)
