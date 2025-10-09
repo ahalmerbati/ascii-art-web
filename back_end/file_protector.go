@@ -7,8 +7,6 @@ import (
 	"os"
 )
 
-// CheckBannersIntegrity returns nil if all banner files are intact,
-// or an error describing which file has been modified.
 func CheckBannersIntegrity() bool {
 	files := []struct {
 		name string
@@ -37,6 +35,5 @@ func CheckBannersIntegrity() bool {
 			return true
 		}
 	}
-
 	return false
 }
