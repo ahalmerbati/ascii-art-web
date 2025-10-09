@@ -117,6 +117,6 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 
 	// Write file contents directly to response
-	fileContent := fmt.Sprintf(ascii)
+	fileContent := ascii
 	w.Write([]byte(fileContent))
 }
