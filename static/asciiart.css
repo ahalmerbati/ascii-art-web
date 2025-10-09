@@ -47,6 +47,7 @@ h1 {
     margin-bottom: 5px;
 }
 
+/* The CSS for the buttons at the end of the container.*/
 #controls {
     display: flex;
     justify-content: center;
