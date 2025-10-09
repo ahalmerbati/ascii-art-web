@@ -21,6 +21,8 @@ func StartServer() error {
 
 	http.HandleFunc("/ascii-art", asciiArtHandler)
 
+	http.HandleFunc("/save", saveHandler)
+
 	fmt.Println("The server has started at http://localhost:8080")
 
 	return http.ListenAndServe(":8080", nil)
@@ -91,4 +93,30 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
 		return
 	}
 	t.Execute(w, data)
+}
+
+func saveHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+		return
+	}
+
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "400 Bad Request: Unable to parse form data.", http.StatusBadRequest)
+		return
+	}
+
+	text := r.FormValue("text-input")
+	font := r.FormValue("font-choice")
+	ascii := r.FormValue("ascii-art")
+
+	// Set headers to trigger a download
+	filename := fmt.Sprintf("%s_%s.txt", strings.ReplaceAll(text, " ", "_"), font)
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s\"", filename))
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+
+	// Write file contents directly to response
+	fileContent := fmt.Sprintf(ascii)
+	w.Write([]byte(fileContent))
 }

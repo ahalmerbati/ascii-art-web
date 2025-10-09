@@ -165,3 +165,26 @@ textarea:focus {
     transform: scale(0.90);
     box-shadow: none;
 }
+
+#save {
+    margin-top: 20px;
+}
+
+/* Style the save button to look identical to the previous link */
+#save .save-btn {
+    display: inline-block;
+    background-color: #3da7ee;
+    padding: 8px 30px;
+    font-size: 19px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+}
+
+/* Hover effect */
+#save .save-btn:hover {
+    background-color: #2980b9;
+}
