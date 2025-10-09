@@ -1,5 +1,5 @@
 # Description:
-A website that’s locally run on your pc, it allows the user to input some text (limited to ascii characters) and select a font (or be defaulted to the standard font), and then receive an output in “ascii-art” form. Additionally, the option to save the text as a txt file is given.
+The project hosts a Go-based web server that transforms user-inputted text into ASCII art. The users interact via a simple web interface, where they can enter a short text message and select their preferred banner style, choosing from Standard, Shadow, or Thinkertoy fonts. The server processes the request and displays the resulting formatted ASCII art in the /ascii-art result page.
 
 # Authors:
 - Ahmed AlMerbati
