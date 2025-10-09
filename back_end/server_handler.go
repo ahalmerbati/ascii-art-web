@@ -73,6 +73,9 @@ func asciiArtHandler(w http.ResponseWriter, request *http.Request) {
 			http.Error(w, message, http.StatusBadRequest)
 			return
 		}
+		log.Printf("Internal error processing ASCII art. (Font: %s): %v", font, err)
+		http.Error(w, "500 Internal Server Error: Could not process ASCII art.", http.StatusInternalServerError)
+		return
 	}
 
 	templateData := ArtData{
