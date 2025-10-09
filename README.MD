@@ -15,5 +15,8 @@ The project hosts a Go-based web server that transforms user-inputted text into 
 7. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 3-5.
 
 # Implementation details: Algorithm
+Front-end:
+The input form on the root path collects user input and sends it via POST to the /ascii-art endpoint. The resulting page allows the user to download the generated art via another POST to /save.
 
-
+Back-end:
+The Go server handles requests, validating input requests and processes the ASCII art. The code deals with different errors - ranging from user misinputs, incorrect text format (not within ASCII range), too small/large an input. 

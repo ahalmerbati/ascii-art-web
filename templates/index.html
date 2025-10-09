@@ -22,6 +22,8 @@
 
     <form action="/ascii-art" method="POST">
 
+    <textarea name="text-input" rows="5" cols="50" maxlength="100" placeholder="Enter text here... (Max 100 characters)" required></textarea>
+
     <div class="font-selecter">
     <input type="radio" id="font-standard" name="font-choice" value="standard" checked>
     <label for="font-standard">Standard</label>
@@ -32,8 +34,6 @@
     <input type="radio" id="font-thinkertoy" name="font-choice" value="thinkertoy">
     <label for="font-thinkertoy">Thinkertoy</label>
     </div>
-
-    <textarea name="text-input" rows="5" cols="50" maxlength="100" placeholder="Enter text here... (Max 100 characters)" required></textarea>
 
     <button type="submit" class="submit-btn">Submit</button>
     
