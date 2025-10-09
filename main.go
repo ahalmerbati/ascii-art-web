@@ -13,6 +13,12 @@ func main() {
 		log.Fatal("Command line arguments are not supported. Please run the program without any arguments.")
 	}
 
+	filesEdited := back_end.CheckBannersIntegrity()
+
+	if filesEdited {
+		log.Fatal("The files were edited")
+	}
+	
 	err := back_end.StartServer()
 	if err != nil {
 		log.Fatalf("Failed to start server: %v", err)
