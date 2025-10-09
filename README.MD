@@ -1,5 +1,5 @@
 # Description:
-
+A website that’s locally run on your pc, it allows the user to input some text (limited to ascii characters) and select a font (or be defaulted to the standard font), and then receive an output in “ascii-art” form. Additionally, the option to save the text as a txt file is given.
 
 # Authors:
 - Ahmed AlMerbati
@@ -15,3 +15,5 @@
 7. Optional: If you want to generate more art, click on the "Generate Art" button and repeat steps 3-5.
 
 # Implementation details: Algorithm
+
+
