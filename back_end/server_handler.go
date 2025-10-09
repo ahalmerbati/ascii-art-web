@@ -44,7 +44,7 @@ func homeHandler(w http.ResponseWriter, request *http.Request) {
 func asciiArtHandler(w http.ResponseWriter, request *http.Request) {
 	// If the request method is not POST then it will redirect the user back to the home page (HTTP status code 303)
 	if request.Method != http.MethodPost {
-		http.Redirect(w, request, "/", http.StatusSeeOther)
+		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -100,7 +100,7 @@ func renderTemplate(w http.ResponseWriter, tmpl string, data interface{}) {
 
 func saveHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Redirect(w, r, "/", http.StatusSeeOther)
+		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
