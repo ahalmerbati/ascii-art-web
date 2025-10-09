@@ -100,8 +100,8 @@ textarea {
     font-size: 16px;
     font-family: monospace;
     align-self: center;
-    resize: vertical;
     transition: border-color 0.2s;
+    resize: none;
 }
 
 textarea:focus {
