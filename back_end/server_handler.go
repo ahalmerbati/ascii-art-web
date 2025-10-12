@@ -15,11 +15,7 @@ type ArtData struct {
 }
 
 func StartServer() error {
-	//http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-
-	http.HandleFunc("/static/", func(w http.ResponseWriter, r *http.Request) {
-		http.NotFound(w, r)
-	})
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
 	http.HandleFunc("/", homeHandler)
 
@@ -118,12 +114,12 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 	font := r.FormValue("font-choice")
 	ascii := r.FormValue("ascii-art")
 
-	// Set headers to trigger a download
+	// Sets headers to trigger a download
 	filename := fmt.Sprintf("%s_%s.txt", strings.ReplaceAll(text, " ", "_"), font)
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"%s\"", filename))
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 
-	// Write file contents directly to response
+	// Writes file contents directly to response
 	fileContent := ascii
 	w.Write([]byte(fileContent))
 }
